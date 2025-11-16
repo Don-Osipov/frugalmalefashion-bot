@@ -1,0 +1,53 @@
+# Configuration for r/frugalmalefashion Deal Bot
+
+# Reddit Settings
+reddit:
+  subreddit: "frugalmalefashion"
+  check_interval_minutes: 10  # How often to check for new posts
+  new_posts_limit: 30         # Number of new posts to fetch
+  hot_posts_limit: 15         # Number of hot posts to fetch
+  comments_to_analyze: 20     # Number of top comments to analyze
+
+# Scoring Weights (must sum to 1.0)
+scoring:
+  sentiment_weight: 0.4       # Weight for sentiment analysis
+  trending_weight: 0.4        # Weight for trending/velocity metrics
+  freshness_weight: 0.2       # Weight for post recency
+
+  # Minimum thresholds to consider a post
+  min_score: 10               # Minimum Reddit score (upvotes - downvotes)
+  min_comments: 3             # Minimum number of comments
+
+  # Notification threshold (0.0 to 1.0)
+  notification_threshold: 0.65  # Posts scoring above this trigger notifications
+
+# Notification Settings
+notifications:
+  mode: "immediate"           # "immediate" or "digest"
+  # If mode is "digest", specify when to send daily digest
+  digest_time: "09:00"        # Time to send digest (HH:MM in 24-hour format)
+  digest_timezone: "America/New_York"  # Timezone for digest
+  max_per_digest: 10          # Maximum deals to include in digest
+
+# Database Settings
+database:
+  path: "data/posts.db"
+  cleanup_days: 7             # Remove posts older than this many days
+
+# Logging Settings
+logging:
+  level: "INFO"               # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  console_colors: true        # Use colored output in console
+
+# Advanced Settings
+advanced:
+  # Run initial scan on startup
+  run_initial_scan: true
+
+  # Track post snapshots for velocity calculation
+  enable_snapshots: true
+  snapshot_interval_minutes: 30
+
+  # Test mode (doesn't send notifications, only logs)
+  test_mode: false
